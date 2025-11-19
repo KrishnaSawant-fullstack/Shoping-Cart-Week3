@@ -1,7 +1,8 @@
+// hooks/useProducts.js
 import React, { useEffect, useState } from "react";
 
 const useProducts = () => {
-  const [products, setProducts] = useState([]);
+  const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -12,9 +13,8 @@ const useProducts = () => {
 
         if (!response.ok) throw new Error("API call failed");
 
-        const data = await response.json(); 
-
-        setProducts(data.products); 
+        const result = await response.json();
+        setData(result.products);
       } catch (error) {
         setError(error.message);
       } finally {
@@ -22,10 +22,10 @@ const useProducts = () => {
       }
     };
 
-    fetchData(); 
+    fetchData();
   }, []);
 
-  return { products, loading, error };
+  return { data, loading, error };
 };
 
 export default useProducts;

@@ -1,6 +1,9 @@
 import React from "react";
+import { useProductContext } from "../../context/ProductContext"; 
 
 const ProductCard = ({ product }) => {
+  const { addToCart } = useProductContext(); 
+
   return (
     <div className="bg-white rounded-lg shadow-md p-4 border border-gray-200 hover:shadow-lg transition-shadow">
       <div className="h-40 bg-gray-200 rounded-md mb-3 flex items-center justify-center overflow-hidden">
@@ -26,7 +29,9 @@ const ProductCard = ({ product }) => {
         <span className="font-bold text-gray-900">${product.price}</span>
       </div>
 
-      <button className="w-full bg-black text-white py-2 rounded-md hover:bg-gray-800 transition-colors text-sm font-medium">
+      <button
+        onClick={() => addToCart(product)}
+        className="w-full bg-black text-white py-2 rounded-md hover:bg-gray-800 transition-colors text-sm font-medium">
         Add to Cart
       </button>
     </div>
