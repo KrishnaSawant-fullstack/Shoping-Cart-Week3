@@ -1,76 +1,82 @@
-// components/Cart/CartSidebar.jsx
 import React from "react";
-import { useProductContext } from "../../context/ProductContext";
+import { useProductContext } from "../../hooks/useContextProduct";
 
 const CartSidebar = ({ isOpen, onClose }) => {
   const { cart, removeFromCart, clearCart } = useProductContext();
 
-  if (!isOpen) return null;
+  if (!isOpen) {
+    return null;
+  }
 
   let total = 0;
-  cart.forEach((item) => {
-    total += item.price * item.quantity;
+  cart.forEach((i) => {
+    total = total + i.price * i.quantity;
   });
 
   return (
-    <div className="fixed top-0 right-0 w-80 h-full bg-white border-l border-gray-300 z-50 flex flex-col">
-      <div className="p-4 border-b border-gray-300 flex justify-between items-center flex-shrink-0">
-        <h2 className="text-lg font-bold">Cart</h2>
-        <button onClick={onClose} className="text-gray-600">
-          X
-        </button>
+    <div className="fixed right-0 top-0 bg-white h-full w-72 border-l z-50 flex flex-col">
+      <div className="p-3 border-b flex justify-between">
+        <h2 className="font-bold">Cart</h2>
+        <button onClick={onClose}>x</button>
       </div>
-      <div className="flex-1 overflow-y-auto p-4">
-        {cart.length === 0 ? (
-          <p className="text-gray-500 text-center">No items in cart</p>
-        ) : (
+
+      <div className="p-3 overflow-auto">
+        {cart.length === 0 && (
+          <p className="text-gray-600 text-sm">No items in cart</p>
+        )}
+
+        {cart.length > 0 &&
           cart.map((item) => (
             <div
               key={item.id}
-              className="flex gap-3 border-b border-gray-200 py-3">
+              className="flex border-b pb-2 mb-2 gap-2"
+            >
               <img
                 src={item.thumbnail}
                 alt={item.title}
-                className="w-12 h-12 object-cover rounded"
+                className="w-14 h-14 object-cover"
               />
+
               <div className="flex-1">
-                <h4 className="font-medium text-sm">{item.title}</h4>
-                <p className="text-gray-600 text-sm">
-                  ${item.price} × {item.quantity}
-                </p>
+                <div className="text-sm">{item.title}</div>
+                <div className="text-xs text-gray-600">
+                  ${item.price} x {item.quantity}
+                </div>
+
                 <button
+                  className="text-red-500 text-xs"
                   onClick={() => removeFromCart(item.id)}
-                  className="text-red-500 text-xs">
-                  Remove
+                >
+                  remove
                 </button>
               </div>
-              <div className="font-bold">
+
+              <div className="text-sm font-bold">
                 ${(item.price * item.quantity).toFixed(2)}
               </div>
             </div>
-          ))
-        )}
+          ))}
       </div>
 
-
       {cart.length > 0 && (
-        <div className="p-4 border-t border-gray-300 flex-shrink-0">
-          <div className="flex justify-between font-bold mb-3">
-            <span>Total:</span>
+        <div className="p-3 border-t">
+          <div className="flex justify-between mb-2">
+            <span>Total</span>
             <span>${total.toFixed(2)}</span>
           </div>
+
           <button
             onClick={clearCart}
-            className="w-full bg-red-500 text-white py-2 rounded mb-2">
+            className="bg-red-500 text-white w-full py-2 mb-2"
+          >
             Clear Cart
           </button>
-          <button className="w-full bg-blue-500 text-white py-2 rounded">
+
+          <button className="bg-blue-500 text-white w-full py-2">
             Checkout
           </button>
         </div>
       )}
-
-      
     </div>
   );
 };

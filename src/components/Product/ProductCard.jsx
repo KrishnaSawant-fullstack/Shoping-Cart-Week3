@@ -1,37 +1,55 @@
 import React from "react";
-import { useProductContext } from "../../context/ProductContext"; 
+import { useProductContext } from "../../hooks/useContextProduct";
 
 const ProductCard = ({ product }) => {
-  const { addToCart } = useProductContext(); 
+  const { addToCart } = useProductContext();
+
+  if (!product) {
+    return <div className="p-4 border">No product data</div>;
+  }
+
+  const hasImage = product.thumbnail && product.thumbnail.length > 0;
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-4 border border-gray-200 hover:shadow-lg transition-shadow">
-      <div className="h-40 bg-gray-200 rounded-md mb-3 flex items-center justify-center overflow-hidden">
-        {product.thumbnail ? (
+    <div className="bg-white border p-4 rounded shadow-sm hover:shadow transition">
+      <div className="h-36 bg-gray-200 flex items-center justify-center mb-3 overflow-hidden">
+        {hasImage ? (
           <img
             src={product.thumbnail}
             alt={product.title}
-            className="h-full w-full object-cover"
+            className="object-cover w-full h-full"
           />
         ) : (
-          <span className="text-gray-500">No Image</span>
+          <div className="text-gray-500 text-sm">No Image</div>
         )}
       </div>
 
-      <h3 className="font-semibold text-gray-800 mb-1">{product.title}</h3>
+      <h3 className="font-semibold text-gray-800 text-base mb-1">
+        {product.title}
+      </h3>
 
-      <p className="text-sm text-gray-600 mb-2">{product.category}</p>
+      <p className="text-gray-600 text-sm mb-2">
+        {product.category || "unknown"}
+      </p>
 
       <div className="flex justify-between items-center mb-3">
-        <span className="text-red-500 text-sm font-medium">
-          {product.stock !== 0 ? "in stock" : "out of stock"}
+        <span
+          className={
+            product.stock > 0
+              ? "text-green-600 text-sm"
+              : "text-red-500 text-sm"
+          }>
+          {product.stock > 0 ? "In stock" : "Out of stock"}
         </span>
-        <span className="font-bold text-gray-900">${product.price}</span>
+
+        <span className="font-bold text-gray-900 text-sm">
+          ${product.price}
+        </span>
       </div>
 
       <button
         onClick={() => addToCart(product)}
-        className="w-full bg-black text-white py-2 rounded-md hover:bg-gray-800 transition-colors text-sm font-medium">
+        className="bg-black text-white w-full py-2 text-sm rounded hover:bg-gray-800">
         Add to Cart
       </button>
     </div>

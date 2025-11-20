@@ -1,31 +1,48 @@
-// hooks/useProducts.js
 import React, { useEffect, useState } from "react";
 
-const useProducts = () => {
+const useProducts = (page = 1, limit = 20) => {
   const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [errMsg, setErrMsg] = useState("");
+  const [total, setTotal] = useState(0);
 
   useEffect(() => {
-    const fetchData = async () => {
+    async function getProducts() {
+      setLoading(true);
+
       try {
-        const response = await fetch("https://dummyjson.com/products?190");
+        const skip = (page - 1) * limit;
 
-        if (!response.ok) throw new Error("API call failed");
+        const res = await fetch(
+          "https://dummyjson.com/products?limit=" + limit + "&skip=" + skip
+        );
 
-        const result = await response.json();
-        setData(result.products);
-      } catch (error) {
-        setError(error.message);
+        if (!res.ok) {
+          throw new Error("data nahi mil raha");
+        }
+
+        const resData = await res.json();
+
+        if (resData && resData.products) {
+          setData(resData.products);
+          setTotal(resData.total || 0);
+        }
+      } catch (e) {
+        setErrMsg(e.message || "apiFatgaya");
       } finally {
         setLoading(false);
       }
-    };
+    }
 
-    fetchData();
-  }, []);
+    getProducts();
+  }, [page, limit]);
 
-  return { data, loading, error };
+  return {
+    data,
+    loading,
+    error: errMsg,
+    total,
+  };
 };
 
 export default useProducts;

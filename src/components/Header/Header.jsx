@@ -1,8 +1,6 @@
-// components/Header/Header.jsx
-import React from "react";
 import { CiShoppingCart } from "react-icons/ci";
 import SearchInput from "./SearchInput";
-import { useProductContext } from "../../context/ProductContext";
+import { useProductContext } from "../../hooks/useContextProduct";
 
 const Header = ({ onCartOpen }) => {
   const { cart } = useProductContext();
@@ -19,11 +17,11 @@ const Header = ({ onCartOpen }) => {
 
       <button
         onClick={onCartOpen}
-        className="relative p-2 hover:bg-gray-700 rounded-lg transition-colors">
-        <CiShoppingCart className="w-8 h-8 text-white" />
+        className="p-2 bg-gray-600 text-white flex justify-center items-center">
+        <CiShoppingCart className="w-6 h-6" />
 
         {totalItems > 0 && (
-          <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-md w-5 h-5 flex items-center justify-center">
+          <span className="ml-1 bg-red-600 text-white px-1 text-xs">
             {totalItems}
           </span>
         )}
